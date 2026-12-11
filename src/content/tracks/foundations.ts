@@ -89,6 +89,10 @@ export const foundationsModules: Module[] = [
         estMinutes: 12,
         device: "laptop",
         why: "Mapping is how one node uses what another node produced. In n8n you do it with expressions inside double curly braces. Most broken workflows are broken mappings, so this skill pays off in every project.",
+        watch: {
+          src: "/videos/f1-3-mapping.mp4",
+          caption: "Drag a field into a box, and n8n writes the expression for you. Then read a value from an earlier node by its name.",
+        },
         steps: [
           "After Split Out, add another Edit Fields (Set) node.",
           "Add a field named message.",
@@ -108,12 +112,12 @@ export const foundationsModules: Module[] = [
           },
         ],
         tryIt:
-          "Rename the first Edit Fields node to Snack list. Run the last node again and read the error. Then fix the expression to use the new name.",
+          "In total_snacks, change the name inside the quotes to one that doesn't exist, like 'Edit Feilds'. Run the node and read the error. Then fix the name so it matches the node exactly.",
         check:
           "Every output item has a message with its own snack in it, and a total_snacks of 3.",
         pitfall: {
           title: "$json only sees the node right before",
-          body: "$json means the item coming into this node now. To reach further back, use $('Node name'). That is why clear node names matter: if you rename a node, every expression that uses its old name breaks.",
+          body: "$json means the item coming into this node now. To reach further back, use $('Node name'). That is why clear node names matter. If you rename a node, n8n updates the expressions that use it, but a name you type by hand has to match the node's name exactly.",
         },
       },
     ],
