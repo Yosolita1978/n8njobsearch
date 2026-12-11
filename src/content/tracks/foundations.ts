@@ -48,6 +48,10 @@ export const foundationsModules: Module[] = [
         estMinutes: 12,
         device: "laptop",
         why: "n8n passes data between nodes as a list of items, and most nodes run once per item. When a step suddenly runs 90 times, or only once when you expected 90, this is why. The number on each connection line tells you how many items went through.",
+        watch: {
+          src: "/videos/f1-2-items.mp4",
+          caption: "One item with a list of snacks goes into Split Out, and three items come out.",
+        },
         steps: [
           "After the Manual Trigger, add an Edit Fields (Set) node.",
           "Add a field named snacks, change its type to Array, and paste the value below into the value box.",
