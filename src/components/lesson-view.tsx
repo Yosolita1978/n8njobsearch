@@ -92,16 +92,30 @@ export function LessonView({
 
       {lesson.watch ? (
         <section className="mt-6">
-          <div className="aspect-video w-full overflow-hidden rounded-xl border border-border bg-card">
-            <iframe
-              className="h-full w-full"
-              src={lesson.watch.src}
-              title={lesson.watch.caption}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-          </div>
+          {lesson.watch.src.endsWith(".mp4") ? (
+            // Our own vertical recordings: a phone-shaped box, centered
+            <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-xl border border-border bg-card">
+              <video
+                className="aspect-[9/16] w-full"
+                src={lesson.watch.src}
+                aria-label={lesson.watch.caption}
+                controls
+                playsInline
+                preload="metadata"
+              />
+            </div>
+          ) : (
+            <div className="aspect-video w-full overflow-hidden rounded-xl border border-border bg-card">
+              <iframe
+                className="h-full w-full"
+                src={lesson.watch.src}
+                title={lesson.watch.caption}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          )}
           <p className="mt-2 text-sm text-muted">{lesson.watch.caption}</p>
         </section>
       ) : null}
