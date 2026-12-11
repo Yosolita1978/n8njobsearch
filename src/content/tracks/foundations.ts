@@ -150,6 +150,10 @@ export const foundationsModules: Module[] = [
         estMinutes: 10,
         device: "laptop",
         why: "Once you split items, you often need them back in one list, for example to send a single summary. The Merge node waits for both paths and combines them.",
+        watch: {
+          src: "/videos/f2-2-merge.mp4",
+          caption: "The IF true and false paths meet in a Merge node, and Aggregate turns the snacks into one item.",
+        },
         steps: [
           "Add a Merge node. Connect the IF true output to its Input 1 and the IF false output to its Input 2.",
           "Set Mode to Append.",
