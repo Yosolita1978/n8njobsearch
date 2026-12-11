@@ -19,7 +19,7 @@ export type LessonViewData = {
   moduleLabel: string;
   prev: NavLink;
   next: NavLink;
-  // Where the last lesson points. Job Hunter leaves this out and goes back to
+  // Where the last lesson points. Job hunter leaves this out and goes back to
   // /course; academy tracks point to the next track.
   back?: NavLink;
 };
@@ -60,7 +60,7 @@ export function LessonView({
         className={`mt-6 rounded-lg border p-5 ${tone.box}`}
       >
         <h2
-          className={`text-sm font-semibold uppercase tracking-wide ${tone.title}`}
+          className={`text-sm font-semibold ${tone.title}`}
         >
           {aside.title}
         </h2>
@@ -75,7 +75,7 @@ export function LessonView({
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-8">
-      <p className="text-xs font-medium uppercase tracking-wide text-muted">
+      <p className="text-xs font-medium text-muted">
         {moduleLabel}
       </p>
       <h1 className="mt-1 text-2xl font-bold tracking-tight">{lesson.title}</h1>
@@ -84,7 +84,7 @@ export function LessonView({
       </p>
 
       <aside className="mt-6 rounded-r-lg border-l-4 border-accent bg-accent/5 py-4 pl-5 pr-5">
-        <h2 className="text-xs font-semibold uppercase tracking-wide text-accent">
+        <h2 className="text-xs font-semibold text-accent">
           {t.why}
         </h2>
         <p className="mt-2">{applyRole(lesson.why, r)}</p>
@@ -171,7 +171,7 @@ export function LessonView({
       {mainAsides.map(renderAside)}
 
       <section className="mt-6 rounded-xl border border-accent/30 bg-card p-5">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
+        <h2 className="text-sm font-semibold text-accent">
           {t.tryIt}
         </h2>
         <p className="mt-2">{applyRole(lesson.tryIt, r)}</p>
@@ -179,7 +179,7 @@ export function LessonView({
 
       {lesson.download ? (
         <section className="mt-6 rounded-xl border border-accent/30 bg-card p-5">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
+          <h2 className="text-sm font-semibold text-accent">
             {t.importTitle}
           </h2>
           <p className="mt-2 text-muted">{lesson.download.label}</p>
@@ -195,7 +195,7 @@ export function LessonView({
 
       {lesson.pitfall ? (
         <section className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-5">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-amber-700">
+          <h2 className="text-sm font-semibold text-amber-700">
             {t.watchOut(lesson.pitfall.title)}
           </h2>
           <p className="mt-2 text-amber-900">

@@ -21,7 +21,7 @@ export function CopyBlock({ label, code }: { label: string; code: string }) {
         <button
           type="button"
           onClick={copy}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-3 text-xs font-medium text-accent hover:bg-background"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-3 text-xs font-medium text-accent hover:bg-background"
         >
           {copied ? "Copied" : "Copy"}
         </button>

@@ -33,9 +33,9 @@ export const foundationsModules: Module[] = [
           {
             title: "Which trigger does each project use?",
             body: [
-              "Morning Brief uses a Schedule Trigger: it runs every day at 7 AM with no one clicking anything.",
-              "Prompt to Poster uses a Form Trigger: a person fills in a form on their phone and the workflow starts.",
-              "Job Hunter uses a Schedule Trigger too, because job posts appear while you sleep.",
+              "Morning brief uses a Schedule Trigger: it runs every day at 7 AM with no one clicking anything.",
+              "Prompt to poster uses a Form Trigger: a person fills in a form on their phone and the workflow starts.",
+              "Job hunter uses a Schedule Trigger too, because job posts appear while you sleep.",
             ],
             tone: "sky",
           },
@@ -151,7 +151,7 @@ export const foundationsModules: Module[] = [
           "Set Mode to Append.",
           "Execute the workflow. The Merge output has all the snacks again, in one list.",
           "Now add an Aggregate node after the Merge, and choose to aggregate all item data into a field named all_snacks.",
-          "Execute it. Many items became one item that holds a list. You will use this exact move in Morning Brief to hand an AI agent one tidy list instead of 90 separate items.",
+          "Execute it. Many items became one item that holds a list. You will use this exact move in Morning brief to hand an AI agent one tidy list instead of 90 separate items.",
         ],
         tryIt:
           "Count the items on each connection line from Split Out to Aggregate and write the numbers down. The pattern is many → split → many → one.",
@@ -211,8 +211,8 @@ export const foundationsModules: Module[] = [
           {
             title: "Three safety nets for live workflows",
             body: [
-              "Timeout Workflow (in workflow Settings) stops a run that hangs. Morning Brief uses 3 minutes, because one slow news feed once froze a run.",
-              "On Error (in a node's Settings tab) lets a single node fail without stopping the run. Morning Brief uses Continue on the feed reader, so one broken feed does not cancel your whole brief.",
+              "Timeout Workflow (in workflow Settings) stops a run that hangs. Morning brief uses 3 minutes, because one slow news feed once froze a run.",
+              "On Error (in a node's Settings tab) lets a single node fail without stopping the run. Morning brief uses Continue on the feed reader, so one broken feed does not cancel your whole brief.",
               "Error Workflow (in workflow Settings) runs another workflow when this one fails, for example to message you.",
             ],
             tone: "emerald",

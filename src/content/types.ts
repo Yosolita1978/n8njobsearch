@@ -99,7 +99,7 @@ export type Rubric = {
 };
 
 // A track is one project on the academy home page. Foundations comes first,
-// then the projects from simplest to fullest. Job Hunter keeps its own pages
+// then the projects from simplest to fullest. Job hunter keeps its own pages
 // under /course, so it has no modules here, only a link to its intro page.
 export type Track = {
   id: string; // URL segment under /learn, e.g. "morning-brief"

@@ -56,6 +56,19 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
+/* n8n brand text wrapping: headlines break into even lines, and body copy
+   never leaves a single word alone on its last line. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
 /* Touch: no 300ms tap delay, and our own instant pressed state instead of the
    grey flash some Android browsers add. */
 a,
