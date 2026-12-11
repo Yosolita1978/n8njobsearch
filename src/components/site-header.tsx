@@ -26,34 +26,43 @@ export function SiteHeader() {
   const showProgress = hydrated && role.length > 0;
 
   return (
-    <header className="sticky top-0 z-20 border-b border-border bg-card/80 backdrop-blur">
-      <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
+    <header className="sticky top-0 z-20 border-b border-border bg-card/95">
+      <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-1">
         <Link
-          href="/course"
+          href="/"
           aria-label={t.brandHomeLabel}
-          className="group flex items-center gap-2.5"
+          className="group flex min-h-11 shrink-0 items-center gap-2"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logo-icon.png"
+            src="/brand/icon.png"
             alt=""
-            className="h-8 w-8 rounded-lg shadow-sm transition-transform group-hover:scale-105"
+            width={32}
+            height={32}
+            className="h-8 w-8 mix-blend-multiply transition-transform group-hover:scale-105"
           />
-          <span className="text-[15px] font-semibold tracking-tight">
-            Job Hunter <span className="font-normal text-muted">{t.brandSuffix}</span>
+          {/* Live-text wordmark, always lowercase. The small coral dot above
+              the "y" is the brand's signature node. */}
+          <span className="relative hidden pr-2 text-[17px] font-bold tracking-tight min-[360px]:inline">
+            <span className="text-brand-coral">n8n</span>{" "}
+            <span className="text-brand-navy">{t.brandWord}</span>
+            <span
+              aria-hidden
+              className="absolute right-0 top-0.5 h-1.5 w-1.5 rounded-full bg-brand-coral"
+            />
           </span>
         </Link>
 
-        <nav className="flex items-center gap-3 text-sm">
+        <nav className="flex items-center gap-1 text-sm sm:gap-3">
           <Link
             href="/"
-            className="rounded-md px-2 py-1 text-muted transition-colors hover:bg-accent/5 hover:text-foreground"
+            className="hidden min-h-11 items-center rounded-md px-2 text-muted sm:inline-flex transition-colors hover:bg-accent/5 hover:text-foreground"
           >
             {t.home}
           </Link>
           <Link
             href="/course"
-            className="rounded-md px-2 py-1 text-muted transition-colors hover:bg-accent/5 hover:text-foreground"
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-muted transition-colors hover:bg-accent/5 hover:text-foreground"
           >
             {t.course}
           </Link>
@@ -70,7 +79,7 @@ export function SiteHeader() {
                 type="button"
                 onClick={() => setLang(code)}
                 aria-pressed={activeLang === code}
-                className={`rounded-full px-2 py-0.5 font-medium uppercase tracking-wide transition-colors ${
+                className={`inline-flex h-10 min-w-10 items-center justify-center rounded-full px-2 font-medium uppercase tracking-wide transition-colors ${
                   activeLang === code
                     ? "bg-accent text-white"
                     : "text-muted hover:text-foreground"
@@ -86,14 +95,14 @@ export function SiteHeader() {
               href="/course"
               title={role}
               aria-label={t.progressAria(done, total, role)}
-              className="flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5 transition-colors hover:border-accent/40"
+              className="flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-3 transition-colors hover:border-accent/40"
             >
               <span
                 role="progressbar"
                 aria-valuenow={done}
                 aria-valuemin={0}
                 aria-valuemax={total}
-                className="relative h-1.5 w-16 overflow-hidden rounded-full bg-border"
+                className="relative hidden h-1.5 w-16 overflow-hidden sm:block rounded-full bg-border"
               >
                 <span
                   className="absolute inset-y-0 left-0 rounded-full bg-accent transition-all duration-500"

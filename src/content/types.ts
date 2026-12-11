@@ -97,3 +97,16 @@ export type Rubric = {
   criteria: RubricCriterion[];
   scoring: string; // how to read the total, in plain voice
 };
+
+// A track is one project on the academy home page. Foundations comes first,
+// then the projects from simplest to fullest. Job Hunter keeps its own pages
+// under /course, so it has no modules here, only a link to its intro page.
+export type Track = {
+  id: string; // URL segment under /learn, e.g. "morning-brief"
+  title: string;
+  tagline: string; // one sentence: what you will have when you finish
+  level: string; // e.g. "Start here", "Beginner", "Intermediate"
+  teaches: string[]; // nodes and ideas the track covers, shown as chips
+  href: string; // where the track starts
+  modules?: Module[]; // the lessons, for tracks that live under /learn
+};
