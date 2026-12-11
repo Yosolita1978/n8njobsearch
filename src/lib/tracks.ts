@@ -2,7 +2,7 @@ import { tracks } from "@/content/tracks";
 import type { Lesson, Module, Track } from "@/content/types";
 
 // Read-only helpers for the tracks that live under /learn.
-// Job Hunter is listed in `tracks` too, but has no modules here.
+// Job hunter is listed in `tracks` too, but has no modules here.
 
 export type TrackLesson = { module: Module; lesson: Lesson };
 
@@ -10,7 +10,7 @@ export function findTrack(trackId: string): Track | null {
   return tracks.find((t) => t.id === trackId) ?? null;
 }
 
-// Tracks that have their lessons under /learn (every track except Job Hunter).
+// Tracks that have their lessons under /learn (every track except Job hunter).
 export function learnTracks(): Track[] {
   return tracks.filter((t) => t.modules !== undefined);
 }

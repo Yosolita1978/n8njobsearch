@@ -1,6 +1,6 @@
 // The academy's tracks, in the order learners should take them:
 // Foundations first, then projects from simplest to fullest.
-// Track content is English only for now; Job Hunter has both languages.
+// Track content is English only for now; Job hunter has both languages.
 
 import type { Track } from "../types";
 import { foundationsModules } from "./foundations";
@@ -20,7 +20,7 @@ export const tracks: Track[] = [
   },
   {
     id: "morning-brief",
-    title: "Morning Brief",
+    title: "Morning brief",
     tagline:
       "An AI agent reads your news feeds every morning, picks what matters for your topics, and sends the brief to your phone.",
     level: "First AI project",
@@ -30,7 +30,7 @@ export const tracks: Track[] = [
   },
   {
     id: "poster",
-    title: "Prompt to Poster",
+    title: "Prompt to poster",
     tagline:
       "Someone fills in a form, one Gemini model writes art direction for another, and a finished promo card lands in Google Drive.",
     level: "Intermediate",
@@ -40,7 +40,7 @@ export const tracks: Track[] = [
   },
   {
     id: "job-hunter",
-    title: "Job Hunter",
+    title: "Job hunter",
     tagline:
       "A daily job hunt that finds truly remote roles, scores them with AI, remembers what it has seen, and drafts a grounded cover letter.",
     level: "Full build",

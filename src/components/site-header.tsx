@@ -48,7 +48,7 @@ export function SiteHeader() {
             <span className="text-brand-navy">{t.brandWord}</span>
             <span
               aria-hidden
-              className="absolute right-0 top-0.5 h-1.5 w-1.5 rounded-full bg-brand-coral"
+              className="absolute right-0 top-1 h-1.5 w-1.5 rounded-full bg-brand-coral"
             />
           </span>
         </Link>
@@ -56,13 +56,13 @@ export function SiteHeader() {
         <nav className="flex items-center gap-1 text-sm sm:gap-3">
           <Link
             href="/"
-            className="hidden min-h-11 items-center rounded-md px-2 text-muted sm:inline-flex transition-colors hover:bg-accent/5 hover:text-foreground"
+            className="hidden min-h-11 items-center rounded-lg px-2 text-muted sm:inline-flex transition-colors hover:bg-accent/5 hover:text-foreground"
           >
             {t.home}
           </Link>
           <Link
             href="/course"
-            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-muted transition-colors hover:bg-accent/5 hover:text-foreground"
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 text-muted transition-colors hover:bg-accent/5 hover:text-foreground"
           >
             {t.course}
           </Link>
@@ -71,7 +71,7 @@ export function SiteHeader() {
           <div
             role="group"
             aria-label="Language"
-            className="flex items-center rounded-full border border-border bg-background p-0.5 text-xs"
+            className="flex items-center rounded-full border border-border bg-background p-1 text-xs"
           >
             {LANGS.map((code) => (
               <button

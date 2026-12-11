@@ -1,4 +1,4 @@
-// Morning Brief: a daily news brief, picked by an AI agent, sent to your phone.
+// Morning brief: a daily news brief, picked by an AI agent, sent to your phone.
 // First AI project in the academy. The numbers in the asides (tokens, seconds)
 // come from the real test runs on December 11, 2026.
 
@@ -19,7 +19,7 @@ export const morningBriefModules: Module[] = [
         device: "laptop",
         why: "Your topics and news sources will change. If they live in one node at the top, anyone can adapt the workflow without touching the logic. This is the 'swappable pieces' habit from Foundations.",
         steps: [
-          "Create a new workflow and name it Morning Brief.",
+          "Create a new workflow and name it Morning brief.",
           "Add a Schedule Trigger. Set Trigger Interval to Days and Trigger at Hour to 7am. Rename it Every morning at 7.",
           "Add an Edit Fields (Set) node and rename it Your brief settings.",
           "Add three fields: topics (String), feeds (Array), and max_items (Number). Use the values below.",
@@ -286,7 +286,7 @@ Never invent stories or links. Use only the list and what the tool returned.`,
         check:
           "The workflow shows Published, and the Executions tab lists a run the next morning.",
         download: {
-          label: "The finished Morning Brief workflow",
+          label: "The finished Morning brief workflow",
           href: "/workflows/morning-brief.json",
           filename: "morning-brief.json",
         },

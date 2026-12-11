@@ -1,4 +1,4 @@
-// Prompt to Poster: turn a talk idea into a promo card by chaining two Gemini
+// Prompt to poster: turn a talk idea into a promo card by chaining two Gemini
 // models. First run live at GDG Seattle DevFest, November 7, 2026. Every
 // pitfall here happened during that build; the full list lives in the repo's
 // troubleshooting guide.
@@ -89,7 +89,7 @@ export const posterModules: Module[] = [
           "Save. None of the nodes should show a warning triangle.",
         ],
         download: {
-          label: "The Prompt to Poster workflow",
+          label: "The Prompt to poster workflow",
           href: "/workflows/prompt-to-poster.json",
           filename: "prompt-to-poster.json",
         },

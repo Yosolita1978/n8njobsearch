@@ -93,7 +93,7 @@ export default function CourseHome() {
       </header>
 
       <aside className="mt-5 rounded-r-lg border-l-4 border-accent bg-accent/5 py-3 pl-4 pr-4">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-accent">
+        <p className="text-[11px] font-semibold text-accent">
           {t.expectTitle}
         </p>
         <p className="mt-1 text-sm text-muted">{t.expectBody}</p>
@@ -101,7 +101,7 @@ export default function CourseHome() {
 
       {/* Branch 1 — the main build, numbered modules. */}
       <section className="mt-8">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
+        <h2 className="text-sm font-semibold text-muted">
           {t.buildTitle}
         </h2>
         <ol className="mt-3 space-y-4">
@@ -110,7 +110,7 @@ export default function CourseHome() {
               key={mod.id}
               className="rounded-xl border border-border bg-card p-5"
             >
-              <p className="text-xs font-medium uppercase tracking-wide text-muted">
+              <p className="text-xs font-medium text-muted">
                 {t.moduleLabel(index + 1)}
               </p>
               <h3 className="mt-1 text-lg font-semibold">{mod.title}</h3>
@@ -128,7 +128,7 @@ export default function CourseHome() {
       {/* Branch 2 — the template shortcut, set apart with an accent tint. */}
       {templateModule ? (
         <section className="mt-10">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
+          <h2 className="text-sm font-semibold text-accent">
             {templateModule.title}
           </h2>
           <p className="mt-1 text-sm text-muted">
@@ -147,7 +147,7 @@ export default function CourseHome() {
       {/* Branch 3 — optional advanced track, set apart with a dashed border. */}
       {advancedModule ? (
         <section className="mt-10">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
+          <h2 className="text-sm font-semibold text-muted">
             {advancedModule.title}
           </h2>
           <p className="mt-1 text-sm text-muted">

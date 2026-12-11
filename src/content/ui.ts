@@ -93,7 +93,7 @@ const en: UiStrings = {
   },
   nav: {
     home: "Home",
-    course: "Job Hunter",
+    course: "Job hunter",
     brandWord: "academy",
     brandHomeLabel: "n8n academy home",
     progressAria: (done, total, role) =>
@@ -123,7 +123,7 @@ const en: UiStrings = {
     loading: "Loading…",
     needRoleTitle: "First, name your role",
     needRoleBody:
-      "The whole course is built around one role you choose. Write it on the Job Hunter page and the course unlocks.",
+      "The whole course is built around one role you choose. Write it on the Job hunter page and the course unlocks.",
     needRoleCta: "Write my target role",
     yourRole: "Your target role",
     modulesDone: (done, total) => `${done} of ${total} modules done`,
@@ -175,7 +175,7 @@ const es: UiStrings = {
   },
   nav: {
     home: "Inicio",
-    course: "Job Hunter",
+    course: "Job hunter",
     brandWord: "academy",
     brandHomeLabel: "Inicio de n8n academy",
     progressAria: (done, total, role) =>
@@ -205,7 +205,7 @@ const es: UiStrings = {
     loading: "Cargando…",
     needRoleTitle: "Primero, define tu rol",
     needRoleBody:
-      "Todo el curso se construye en torno a un rol que tú eliges. Escríbelo en la página de Job Hunter y el curso se desbloquea.",
+      "Todo el curso se construye en torno a un rol que tú eliges. Escríbelo en la página de Job hunter y el curso se desbloquea.",
     needRoleCta: "Escribir mi rol objetivo",
     yourRole: "Tu rol objetivo",
     modulesDone: (done, total) => `${done} de ${total} módulos completados`,
@@ -229,7 +229,7 @@ const es: UiStrings = {
     lessonsDone: (done, total) => `${done} de ${total} lecciones hechas`,
     completed: "Completada",
     englishOnly:
-      "Esta ruta está en inglés por ahora. Job Hunter está disponible en español.",
+      "Esta ruta está en inglés por ahora. Job hunter está disponible en español.",
     nextTrack: (title) => `Siguiente ruta: ${title} →`,
     backToAcademy: "Volver a la academia →",
   },

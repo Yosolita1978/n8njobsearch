@@ -45,7 +45,7 @@ export function TrackOverview({ trackId }: { trackId: string }) {
       <ol className="mt-8 space-y-4">
         {track.modules.map((mod, index) => (
           <li key={mod.id} className="rounded-xl border border-border bg-card p-5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted">
+            <p className="text-xs font-medium text-muted">
               {t.lesson.moduleLabel(index + 1)}
             </p>
             <h2 className="mt-1 text-lg font-semibold">{mod.title}</h2>
