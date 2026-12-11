@@ -79,9 +79,12 @@ export default function AcademyHome() {
       <section className="mt-10 border-t border-border pt-8">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/brand/logo-stacked.png"
+          src="/brand/logo-stacked.jpg"
           alt="n8n academy"
-          className="mx-auto w-40 mix-blend-multiply"
+          width={480}
+          height={341}
+          loading="lazy"
+          className="mx-auto h-auto w-40 mix-blend-multiply"
         />
         <p className="mt-6 text-center text-sm text-muted">
           {t.landing.builtBy}{" "}
@@ -91,7 +94,7 @@ export default function AcademyHome() {
             href="https://www.yosola.co/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-accent underline-offset-2 hover:underline"
+            className="inline-flex min-h-11 items-center text-accent underline-offset-2 hover:underline"
           >
             {t.landing.website}
           </a>
@@ -100,7 +103,7 @@ export default function AcademyHome() {
             href="https://www.linkedin.com/in/crissrodriguez/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-accent underline-offset-2 hover:underline"
+            className="inline-flex min-h-11 items-center text-accent underline-offset-2 hover:underline"
           >
             {t.landing.linkedin}
           </a>

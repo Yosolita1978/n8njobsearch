@@ -51,7 +51,7 @@ export default function JobHunterPage() {
             href="https://www.yosola.co/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-accent underline-offset-2 hover:underline"
+            className="inline-flex min-h-11 items-center text-accent underline-offset-2 hover:underline"
           >
             {t.website}
           </a>
@@ -60,7 +60,7 @@ export default function JobHunterPage() {
             href="https://www.linkedin.com/in/crissrodriguez/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-accent underline-offset-2 hover:underline"
+            className="inline-flex min-h-11 items-center text-accent underline-offset-2 hover:underline"
           >
             {t.linkedin}
           </a>

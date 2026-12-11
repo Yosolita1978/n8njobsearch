@@ -57,7 +57,7 @@ export function TrackOverview({ trackId }: { trackId: string }) {
                   <li key={lesson.id}>
                     <Link
                       href={trackLessonHref(track.id, mod.id, lesson.id)}
-                      className="flex items-center gap-3 rounded-lg border border-border bg-background px-3 py-2 hover:border-accent"
+                      className="flex min-h-11 items-center gap-3 rounded-lg border border-border bg-background px-3 py-2 hover:border-accent"
                     >
                       <span
                         aria-hidden

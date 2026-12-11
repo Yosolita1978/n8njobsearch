@@ -125,7 +125,7 @@ export function LessonView({
                     className="ml-9 overflow-hidden rounded-lg border border-border bg-card"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={image.src} alt={image.caption} className="w-full" />
+                    <img src={image.src} alt={image.caption} loading="lazy" className="w-full" />
                     <figcaption className="px-3 py-2 text-sm text-muted">
                       {image.caption}
                     </figcaption>
@@ -221,20 +221,20 @@ export function LessonView({
 
       <nav className="mt-8 flex items-center justify-between gap-3 text-sm">
         {prev ? (
-          <Link href={prev.href} className="text-accent hover:underline">
+          <Link href={prev.href} className="inline-flex min-h-11 items-center text-accent hover:underline">
             ← {prev.title}
           </Link>
         ) : (
           <span />
         )}
         {next ? (
-          <Link href={next.href} className="text-right text-accent hover:underline">
+          <Link href={next.href} className="inline-flex min-h-11 items-center text-right text-accent hover:underline">
             {next.title} →
           </Link>
         ) : (
           <Link
             href={back?.href ?? "/course"}
-            className="text-right text-accent hover:underline"
+            className="inline-flex min-h-11 items-center text-right text-accent hover:underline"
           >
             {back?.title ?? t.backToCourse}
           </Link>
