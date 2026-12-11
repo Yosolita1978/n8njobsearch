@@ -1,15 +1,29 @@
 @import "tailwindcss";
 
-/* Calm, light, predictable. We do not auto-flip to dark so the design
+/* n8n academy — "The Knowledge Flow".
+   Calm, light, predictable. We do not auto-flip to dark so the design
    stays the same on every device, including low-end phones. */
 
 :root {
+  /* Brand */
+  --brand-coral: #e94b6a; /* logo, wordmark "n8n", signature dot */
+  --brand-coral-hover: #d63b5a;
+  --brand-coral-text: #c82d4f; /* links and buttons: passes WCAG AA on white */
+  --brand-coral-soft: #fdf2f4;
+  --brand-navy: #111827;
+  --brand-gold: #f2b63d; /* achievements: finished tracks */
+  --brand-gold-soft: #fef9ec;
+
+  /* Neutrals */
   --background: #f8fafc;
-  --foreground: #0f172a;
+  --foreground: #111827;
   --muted: #475569;
   --border: #e2e8f0;
   --card: #ffffff;
-  --accent: #4f46e5;
+
+  /* The accent the components already use (text-accent, bg-accent).
+     It is the AA-safe coral, so small links and white button text stay readable. */
+  --accent: var(--brand-coral-text);
 }
 
 @theme inline {
@@ -19,6 +33,12 @@
   --color-border: var(--border);
   --color-card: var(--card);
   --color-accent: var(--accent);
+  --color-brand-coral: var(--brand-coral);
+  --color-brand-coral-hover: var(--brand-coral-hover);
+  --color-brand-coral-soft: var(--brand-coral-soft);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-soft: var(--brand-gold-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

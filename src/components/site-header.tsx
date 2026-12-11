@@ -35,12 +35,19 @@ export function SiteHeader() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logo-icon.png"
+            src="/brand/icon.png"
             alt=""
-            className="h-8 w-8 rounded-lg shadow-sm transition-transform group-hover:scale-105"
+            className="h-8 w-8 mix-blend-multiply transition-transform group-hover:scale-105"
           />
-          <span className="text-[15px] font-semibold tracking-tight">
-            n8n <span className="font-normal text-muted">{t.brandSuffix}</span>
+          {/* Live-text wordmark, always lowercase. The small coral dot above
+              the "y" is the brand's signature node. */}
+          <span className="relative pr-2 text-[17px] font-bold tracking-tight">
+            <span className="text-brand-coral">n8n</span>{" "}
+            <span className="text-brand-navy">{t.brandWord}</span>
+            <span
+              aria-hidden
+              className="absolute right-0 top-0.5 h-1.5 w-1.5 rounded-full bg-brand-coral"
+            />
           </span>
         </Link>
 

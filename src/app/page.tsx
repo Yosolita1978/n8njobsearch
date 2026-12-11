@@ -45,7 +45,11 @@ export default function AcademyHome() {
                   <p className="text-xs font-medium uppercase tracking-wide text-muted">
                     {index + 1} · {track.level}
                   </p>
-                  {lessons.length > 0 ? (
+                  {lessons.length > 0 && done === lessons.length ? (
+                    <p className="rounded-full border border-brand-gold bg-brand-gold-soft px-2 py-0.5 text-xs font-semibold text-brand-navy">
+                      ★ {t.academy.completed}
+                    </p>
+                  ) : lessons.length > 0 ? (
                     <p className="text-xs tabular-nums text-muted">
                       {t.academy.lessonsDone(done, lessons.length)}
                     </p>
@@ -72,8 +76,14 @@ export default function AcademyHome() {
         })}
       </ol>
 
-      <section className="mt-10 border-t border-border pt-6">
-        <p className="text-sm text-muted">
+      <section className="mt-10 border-t border-border pt-8">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/logo-stacked.png"
+          alt="n8n academy"
+          className="mx-auto w-40 mix-blend-multiply"
+        />
+        <p className="mt-6 text-center text-sm text-muted">
           {t.landing.builtBy}{" "}
           <span className="font-medium text-foreground">Cristina Rodriguez</span>
           {" · "}

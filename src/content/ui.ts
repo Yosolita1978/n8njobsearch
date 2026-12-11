@@ -20,7 +20,7 @@ export type UiStrings = {
   nav: {
     home: string;
     course: string;
-    brandSuffix: string; // the muted word after the logo wordmark
+    brandWord: string; // the word after "n8n" in the wordmark, always lowercase
     brandHomeLabel: string; // aria-label for the logo link
     progressAria: (done: number, total: number, role: string) => string;
   };
@@ -63,6 +63,7 @@ export type UiStrings = {
     continueTrack: string;
     openTrack: string;
     lessonsDone: (done: number, total: number) => string;
+    completed: string;
     englishOnly: string;
     nextTrack: (title: string) => string;
     backToAcademy: string;
@@ -86,15 +87,15 @@ export type UiStrings = {
 
 const en: UiStrings = {
   meta: {
-    title: "n8n Academy: learn n8n by building real automations",
+    title: "n8n academy: learn n8n by building real automations",
     description:
       "Self-paced n8n tracks: the foundations first, then three real projects. A daily AI news brief, an AI poster generator, and a job hunter.",
   },
   nav: {
     home: "Home",
     course: "Job Hunter",
-    brandSuffix: "Academy",
-    brandHomeLabel: "n8n Academy home",
+    brandWord: "academy",
+    brandHomeLabel: "n8n academy home",
     progressAria: (done, total, role) =>
       `${done} of ${total} modules done. Target role: ${role}`,
   },
@@ -133,7 +134,7 @@ const en: UiStrings = {
     moduleLabel: (n) => `Module ${n}`,
   },
   academy: {
-    eyebrow: "n8n Academy · by the Seattle n8n Ambassadors",
+    eyebrow: "n8n academy · by the Seattle n8n Ambassadors",
     title: "Learn n8n by building things you will actually use.",
     intro:
       "Start with the foundations, then build three real projects, from a daily AI news brief to a full job hunter. Each lesson tells you why it matters, has you try it on your own data, and shows you how to check your work. No engineering background needed.",
@@ -144,6 +145,7 @@ const en: UiStrings = {
     continueTrack: "Continue the track",
     openTrack: "Open",
     lessonsDone: (done, total) => `${done} of ${total} lessons done`,
+    completed: "Completed",
     englishOnly: "",
     nextTrack: (title) => `Next track: ${title} →`,
     backToAcademy: "Back to the academy →",
@@ -167,15 +169,15 @@ const en: UiStrings = {
 
 const es: UiStrings = {
   meta: {
-    title: "n8n Academy: aprende n8n construyendo automatizaciones reales",
+    title: "n8n academy: aprende n8n construyendo automatizaciones reales",
     description:
       "Rutas de n8n a tu ritmo: primero los fundamentos y luego tres proyectos reales. Un resumen diario de noticias con IA, un generador de pósteres con IA y un buscador de empleo.",
   },
   nav: {
     home: "Inicio",
     course: "Job Hunter",
-    brandSuffix: "Academy",
-    brandHomeLabel: "Inicio de n8n Academy",
+    brandWord: "academy",
+    brandHomeLabel: "Inicio de n8n academy",
     progressAria: (done, total, role) =>
       `${done} de ${total} módulos completados. Rol objetivo: ${role}`,
   },
@@ -214,7 +216,7 @@ const es: UiStrings = {
     moduleLabel: (n) => `Módulo ${n}`,
   },
   academy: {
-    eyebrow: "n8n Academy · por los Seattle n8n Ambassadors",
+    eyebrow: "n8n academy · por los Seattle n8n Ambassadors",
     title: "Aprende n8n construyendo cosas que de verdad vas a usar.",
     intro:
       "Empieza por los fundamentos y luego construye tres proyectos reales, desde un resumen diario de noticias con IA hasta un buscador de empleo completo. Cada lección te explica por qué importa, te pide probarlo con tus propios datos y te muestra cómo comprobar tu trabajo. No necesitas experiencia en ingeniería.",
@@ -225,6 +227,7 @@ const es: UiStrings = {
     continueTrack: "Continuar la ruta",
     openTrack: "Abrir",
     lessonsDone: (done, total) => `${done} de ${total} lecciones hechas`,
+    completed: "Completada",
     englishOnly:
       "Esta ruta está en inglés por ahora. Job Hunter está disponible en español.",
     nextTrack: (title) => `Siguiente ruta: ${title} →`,
