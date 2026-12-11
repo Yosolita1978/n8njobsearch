@@ -19,6 +19,9 @@ export type LessonViewData = {
   moduleLabel: string;
   prev: NavLink;
   next: NavLink;
+  // Where the last lesson points. Job Hunter leaves this out and goes back to
+  // /course; academy tracks point to the next track.
+  back?: NavLink;
 };
 
 // Full class strings per tone, since Tailwind cannot build class names at runtime.
@@ -39,7 +42,7 @@ export function LessonView({
   // Until hydrated we do not know the language or role, so fall back to "en"
   // to match what the server rendered, then re-render once we know.
   const activeLang: Lang = hydrated ? lang : "en";
-  const { lesson, moduleLabel, prev, next } = byLang[activeLang];
+  const { lesson, moduleLabel, prev, next, back } = byLang[activeLang];
   const t = ui[activeLang].lesson;
 
   const r = hydrated ? role : "";
@@ -229,8 +232,11 @@ export function LessonView({
             {next.title} →
           </Link>
         ) : (
-          <Link href="/course" className="text-right text-accent hover:underline">
-            {t.backToCourse}
+          <Link
+            href={back?.href ?? "/course"}
+            className="text-right text-accent hover:underline"
+          >
+            {back?.title ?? t.backToCourse}
           </Link>
         )}
       </nav>

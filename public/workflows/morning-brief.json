@@ -1,0 +1,311 @@
+{
+  "name": "Morning Brief Agent (n8n Academy)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "name": "Every morning at 7",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s1",
+              "name": "topics",
+              "type": "string",
+              "value": "AI agents, n8n and automation, Seattle tech"
+            },
+            {
+              "id": "s2",
+              "name": "feeds",
+              "type": "array",
+              "value": "[\"https://blog.n8n.io/rss/\", \"https://news.ycombinator.com/rss\", \"https://www.geekwire.com/feed/\", \"https://www.theverge.com/rss/ai-artificial-intelligence/index.xml\"]"
+            },
+            {
+              "id": "s3",
+              "name": "max_items",
+              "type": "number",
+              "value": 5
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Your brief settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "feeds",
+        "options": {}
+      },
+      "name": "One item per feed",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.feeds }}",
+        "options": {}
+      },
+      "name": "Read each feed",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "k1",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "id": "k2",
+              "name": "link",
+              "type": "string",
+              "value": "={{ $json.link }}"
+            },
+            {
+              "id": "k3",
+              "name": "date",
+              "type": "string",
+              "value": "={{ $json.isoDate }}"
+            },
+            {
+              "id": "k4",
+              "name": "snippet",
+              "type": "string",
+              "value": "={{ ($json.contentSnippet || '').slice(0, 280) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Keep the short version",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "stories",
+        "options": {}
+      },
+      "name": "Put stories in one list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Make my morning brief for today, {{ $now.toFormat('cccc, LLLL d') }}.\n\nMy topics: {{ $('Your brief settings').first().json.topics }}\n\nPick the {{ $('Your brief settings').first().json.max_items }} stories that matter most for my topics.\n\nToday's stories (title, link, date, snippet):\n{{ JSON.stringify($json.stories) }}",
+        "options": {
+          "systemMessage": "You are a morning news scout.\n\nHow to work:\n1. Scan the list of stories. Keep only ones from the last 48 hours that match the user's topics. Skip duplicates.\n2. If a snippet is too thin to say why a story matters, open it with the Read a story tool. Open at most 3 stories.\n3. Pick the best ones and write the brief.\n\nReply in plain text for a phone screen, no markdown symbols:\n- First line: Good morning! + one short sentence on the overall theme.\n- Then each story as: a number, the headline, one sentence on why it matters, and the link on its own line.\n- Nothing after the last story.\n\nNever invent stories or links. Use only the list and what the tool returned."
+        }
+      },
+      "name": "Morning brief agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1320,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "projectId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_PROJECT_ID"
+        },
+        "modelName": "gemini-3.8-flash",
+        "options": {},
+        "location": "global"
+      },
+      "name": "Gemini (Vertex AI)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleVertex",
+      "typeVersion": 1,
+      "position": [
+        1240,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Opens one story link and returns the page text. Use it only when the snippet is not enough to explain why the story matters.",
+        "url": "={{ $fromAI('url', 'The link of the story to open, copied exactly from the list', 'string') }}",
+        "options": {},
+        "optimizeResponse": true,
+        "responseType": "html",
+        "onlyContent": true,
+        "truncateResponse": true,
+        "maxLength": 6000
+      },
+      "name": "Read a story",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "PUT_YOUR_CHAT_ID_HERE",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true
+        }
+      },
+      "name": "Send to my phone",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1680,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every morning at 7": {
+      "main": [
+        [
+          {
+            "node": "Your brief settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your brief settings": {
+      "main": [
+        [
+          {
+            "node": "One item per feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per feed": {
+      "main": [
+        [
+          {
+            "node": "Read each feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read each feed": {
+      "main": [
+        [
+          {
+            "node": "Keep the short version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep the short version": {
+      "main": [
+        [
+          {
+            "node": "Put stories in one list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Put stories in one list": {
+      "main": [
+        [
+          {
+            "node": "Morning brief agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Morning brief agent": {
+      "main": [
+        [
+          {
+            "node": "Send to my phone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini (Vertex AI)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Morning brief agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read a story": {
+      "ai_tool": [
+        [
+          {
+            "node": "Morning brief agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

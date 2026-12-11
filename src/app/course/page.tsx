@@ -35,7 +35,7 @@ export default function CourseHome() {
         <h1 className="text-2xl font-bold">{t.needRoleTitle}</h1>
         <p className="mt-3 text-muted">{t.needRoleBody}</p>
         <Link
-          href="/"
+          href="/job-hunter"
           className="mt-6 inline-block rounded-lg bg-accent px-5 py-3 font-semibold text-white"
         >
           {t.needRoleCta}

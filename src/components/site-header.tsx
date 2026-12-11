@@ -29,7 +29,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-20 border-b border-border bg-card/80 backdrop-blur">
       <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
         <Link
-          href="/course"
+          href="/"
           aria-label={t.brandHomeLabel}
           className="group flex items-center gap-2.5"
         >
@@ -40,7 +40,7 @@ export function SiteHeader() {
             className="h-8 w-8 rounded-lg shadow-sm transition-transform group-hover:scale-105"
           />
           <span className="text-[15px] font-semibold tracking-tight">
-            Job Hunter <span className="font-normal text-muted">{t.brandSuffix}</span>
+            n8n <span className="font-normal text-muted">{t.brandSuffix}</span>
           </span>
         </Link>
 
