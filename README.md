@@ -1,4 +1,4 @@
-# n8n academy
+# The Workflow PNW Club
 
 Learn n8n by building real workflows, one small step at a time.
 

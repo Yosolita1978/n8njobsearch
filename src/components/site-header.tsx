@@ -41,11 +41,11 @@ export function SiteHeader() {
             height={32}
             className="h-8 w-8 mix-blend-multiply transition-transform group-hover:scale-105"
           />
-          {/* Live-text wordmark, always lowercase. The small coral dot above
-              the "y" is the brand's signature node. */}
+          {/* Live-text wordmark. The name is not translated. The small coral
+              dot is the brand's signature node. */}
           <span className="relative hidden pr-2 text-[17px] font-bold tracking-tight min-[360px]:inline">
-            <span className="text-brand-coral">n8n</span>{" "}
-            <span className="text-brand-navy">{t.brandWord}</span>
+            <span className="text-brand-navy">The Workflow</span>{" "}
+            <span className="text-brand-coral">PNW Club</span>
             <span
               aria-hidden
               className="absolute right-0 top-1 h-1.5 w-1.5 rounded-full bg-brand-coral"
