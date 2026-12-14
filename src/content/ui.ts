@@ -20,7 +20,6 @@ export type UiStrings = {
   nav: {
     home: string;
     course: string;
-    brandWord: string; // the word after "n8n" in the wordmark, always lowercase
     brandHomeLabel: string; // aria-label for the logo link
     progressAria: (done: number, total: number, role: string) => string;
   };
@@ -87,15 +86,14 @@ export type UiStrings = {
 
 const en: UiStrings = {
   meta: {
-    title: "n8n academy: learn n8n by building real automations",
+    title: "The Workflow PNW Club: learn n8n by building real automations",
     description:
       "Self-paced n8n tracks: the foundations first, then three real projects. A daily AI news brief, an AI poster generator, and a job hunter.",
   },
   nav: {
     home: "Home",
     course: "Job hunter",
-    brandWord: "academy",
-    brandHomeLabel: "n8n academy home",
+    brandHomeLabel: "The Workflow PNW Club home",
     progressAria: (done, total, role) =>
       `${done} of ${total} modules done. Target role: ${role}`,
   },
@@ -134,7 +132,7 @@ const en: UiStrings = {
     moduleLabel: (n) => `Module ${n}`,
   },
   academy: {
-    eyebrow: "n8n academy · by the Seattle n8n Ambassadors",
+    eyebrow: "The Workflow PNW Club",
     title: "Learn n8n by building things you will actually use.",
     intro:
       "Start with the foundations, then build three real projects, from a daily AI news brief to a full job hunter. Each lesson tells you why it matters, has you try it on your own data, and shows you how to check your work. No engineering background needed.",
@@ -169,15 +167,14 @@ const en: UiStrings = {
 
 const es: UiStrings = {
   meta: {
-    title: "n8n academy: aprende n8n construyendo automatizaciones reales",
+    title: "The Workflow PNW Club: aprende n8n construyendo automatizaciones reales",
     description:
       "Rutas de n8n a tu ritmo: primero los fundamentos y luego tres proyectos reales. Un resumen diario de noticias con IA, un generador de pósteres con IA y un buscador de empleo.",
   },
   nav: {
     home: "Inicio",
     course: "Job hunter",
-    brandWord: "academy",
-    brandHomeLabel: "Inicio de n8n academy",
+    brandHomeLabel: "Inicio de The Workflow PNW Club",
     progressAria: (done, total, role) =>
       `${done} de ${total} módulos completados. Rol objetivo: ${role}`,
   },
@@ -216,7 +213,7 @@ const es: UiStrings = {
     moduleLabel: (n) => `Módulo ${n}`,
   },
   academy: {
-    eyebrow: "n8n academy · por los Seattle n8n Ambassadors",
+    eyebrow: "The Workflow PNW Club",
     title: "Aprende n8n construyendo cosas que de verdad vas a usar.",
     intro:
       "Empieza por los fundamentos y luego construye tres proyectos reales, desde un resumen diario de noticias con IA hasta un buscador de empleo completo. Cada lección te explica por qué importa, te pide probarlo con tus propios datos y te muestra cómo comprobar tu trabajo. No necesitas experiencia en ingeniería.",

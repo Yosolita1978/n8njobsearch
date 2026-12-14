@@ -80,9 +80,9 @@ export default function AcademyHome() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/brand/logo-stacked.jpg"
-          alt="n8n academy"
-          width={480}
-          height={341}
+          alt="The Workflow PNW Club"
+          width={600}
+          height={672}
           loading="lazy"
           className="mx-auto h-auto w-40 mix-blend-multiply"
         />
