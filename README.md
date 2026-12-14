@@ -2,7 +2,7 @@
 
 Learn n8n by building real workflows, one small step at a time.
 
-Live site: **https://n8nacademy.vercel.app**
+Live site: **https://workflowclub.vercel.app**
 
 Every lesson tells you why the step matters, walks you through it, gives you a short task to try on your own, and ends with a check so you know it worked.
 
@@ -12,10 +12,10 @@ Take them in order. Foundations teaches the habits that every project after it r
 
 | Track | Level | What you build | Lessons |
 | --- | --- | --- | --- |
-| [Foundations](https://n8nacademy.vercel.app/learn/foundations) | Start here | Triggers, items, mapping, IF and Merge, pinning test data, and reading a failed run | 8 |
-| [Morning brief](https://n8nacademy.vercel.app/learn/morning-brief) | First AI project | An AI agent reads your news feeds every morning and sends a brief to your phone | 7 |
-| [Prompt to poster](https://n8nacademy.vercel.app/learn/poster) | Intermediate | A form feeds two Gemini models that create a promo card and save it to Google Drive | 6 |
-| [Job hunter](https://n8nacademy.vercel.app/job-hunter) | Full build | A daily job hunt that finds remote roles, scores them with AI, and drafts a cover letter | 22 |
+| [Foundations](https://workflowclub.vercel.app/learn/foundations) | Start here | Triggers, items, mapping, IF and Merge, pinning test data, and reading a failed run | 8 |
+| [Morning brief](https://workflowclub.vercel.app/learn/morning-brief) | First AI project | An AI agent reads your news feeds every morning and sends a brief to your phone | 7 |
+| [Prompt to poster](https://workflowclub.vercel.app/learn/poster) | Intermediate | A form feeds two Gemini models that create a promo card and save it to Google Drive | 6 |
+| [Job hunter](https://workflowclub.vercel.app/job-hunter) | Full build | A daily job hunt that finds remote roles, scores them with AI, and drafts a cover letter | 22 |
 
 The new tracks are in English for now. Job hunter is in English and Spanish.
 
